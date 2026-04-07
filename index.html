@@ -1,0 +1,537 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#C41217">
+    <meta name="description" content="Sabor do Litoral - Salgados a partir de R$ 1,99 em Bertioga.">
+    <title>Sabor do Litoral | App Oficial</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-red: #C41217;
+            --primary-yellow: #FDB813;
+            --dark-bg: #121212;
+            --soft-white: #F8F9FA;
+            --text-dark: #212529;
+            --text-muted: #6C757D;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --radius: 18px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--soft-white);
+            color: var(--text-dark);
+            padding-top: 70px;
+            padding-bottom: 90px;
+            overflow-x: hidden;
+        }
+
+        /* --- Cabeçalho --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .header-logo {
+            height: 55px;
+            width: 55px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .header-title {
+            font-size: 0.9rem;
+            text-align: right;
+            font-weight: 500;
+        }
+
+        .header-title span {
+            color: var(--primary-red);
+            font-weight: 700;
+            display: block;
+        }
+
+        /* --- Ecrãs --- */
+        .screen {
+            display: none;
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Ecrã Inicial --- */
+        .promo-banner {
+            background: linear-gradient(135deg, var(--primary-red), #910d11);
+            border-radius: var(--radius);
+            padding: 25px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .promo-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .promo-tag {
+            background: var(--primary-yellow);
+            color: var(--primary-red);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .promo-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 5px;
+        }
+
+        .promo-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .promo-logo-bg {
+            position: absolute;
+            right: -20px;
+            bottom: -20px;
+            width: 150px;
+            opacity: 0.15;
+            transform: rotate(-15deg);
+            border-radius: 50%;
+        }
+
+        .section-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .section-label h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .grid-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .card-item {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .card-item:active { transform: scale(0.97); }
+
+        .card-img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 12px;
+        }
+
+        .card-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .card-price {
+            color: var(--primary-red);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        /* --- Ecrã de Cardápio --- */
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+            scrollbar-width: none;
+        }
+        .filter-bar::-webkit-scrollbar { display: none; }
+
+        .filter-chip {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+            border: 1px solid #eee;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .filter-chip.active {
+            background: var(--primary-red);
+            color: white;
+            border-color: var(--primary-red);
+        }
+
+        .menu-row {
+            display: flex;
+            background: white;
+            margin-bottom: 12px;
+            border-radius: var(--radius);
+            padding: 10px;
+            align-items: center;
+            gap: 15px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .menu-row:active {
+            background-color: #f1f1f1;
+            transform: scale(0.98);
+        }
+
+        .menu-row img {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .menu-row-info { flex: 1; }
+
+        .menu-row-name { font-weight: 600; font-size: 0.9rem; }
+        
+        .menu-row-price { 
+            color: var(--primary-red); 
+            font-weight: 700; 
+            font-size: 0.9rem;
+        }
+
+        /* --- Localização --- */
+        .map-box {
+            width: 100%;
+            height: 220px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .address-card {
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* --- Navegação --- */
+        .tab-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding-bottom: 10px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+
+        .tab-item {
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #A0AEC0;
+            transition: var(--transition);
+        }
+
+        .tab-item.active {
+            color: var(--primary-red);
+        }
+
+        .tab-item svg {
+            width: 26px;
+            height: 26px;
+            margin-bottom: 4px;
+        }
+
+        .btn-ifood-global {
+            background: #EA1D2C;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 18px;
+            border-radius: var(--radius);
+            font-weight: 700;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(234, 29, 44, 0.3);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="https://i.imgur.com/Pc0HEia.jpeg" alt="Logo Sabor do Litoral" class="header-logo">
+        <div class="header-title">
+            Vista Linda <span>Bertioga - SP</span>
+        </div>
+    </header>
+
+    <!-- HOME -->
+    <section id="home" class="screen active">
+        <div class="promo-banner">
+            <div class="promo-content">
+                <span class="promo-tag">Imperdível</span>
+                <h2 class="promo-title">Fritos na hora por apenas R$ 1,99</h2>
+                <p class="promo-subtitle">O melhor sabor do litoral no conforto da sua casa.</p>
+                <a href="https://www.ifood.com.br/delivery/bertioga-sp/lanchonete-sabor-do-litoral-vista-linda/d4a74913-1c50-420f-9934-56732c66c2e2?UTM_Medium=share" target="_blank" style="text-decoration:none;">
+                    <div style="background: var(--primary-yellow); color: var(--primary-red); display: inline-block; padding: 10px 20px; border-radius: 12px; font-weight: 700;">Pedir agora</div>
+                </a>
+            </div>
+            <img src="https://i.imgur.com/Pc0HEia.jpeg" class="promo-logo-bg" alt="Logótipo de fundo">
+        </div>
+
+        <div class="section-label">
+            <h3>Destaques de R$ 1,99</h3>
+            <span style="color: var(--primary-red); font-size: 0.8rem; font-weight: 600; cursor: pointer;" onclick="navigate('menu', document.getElementById('nav-menu'))">Ver todos</span>
+        </div>
+
+        <div class="grid-highlights">
+            <div class="card-item" onclick="openIfood()">
+                <img src="https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/be151691-edc6-41a7-8e30-8c059fb3fc6f.png" class="card-img" alt="[Imagem de Coxinha de Frango]">
+                <div class="card-body">
+                    <span class="card-name">Coxinha</span>
+                    <span class="card-price">R$ 1,99</span>
+                </div>
+            </div>
+            <div class="card-item" onclick="openIfood()">
+                <img src="https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/ab2c46d5-736d-447c-a403-b29b696734a9.png" class="card-img" alt="[Imagem de Bolinha de Queijo]">
+                <div class="card-body">
+                    <span class="card-name">Bolinha de Queijo</span>
+                    <span class="card-price">R$ 1,99</span>
+                </div>
+            </div>
+        </div>
+
+        <a href="https://www.ifood.com.br/delivery/bertioga-sp/lanchonete-sabor-do-litoral-vista-linda/d4a74913-1c50-420f-9934-56732c66c2e2?UTM_Medium=share" target="_blank" class="btn-ifood-global">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg>
+            Ver Cardápio no iFood
+        </a>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu" class="screen">
+        <div class="section-label">
+            <h3>Cardápio Completo</h3>
+        </div>
+
+        <div class="filter-bar">
+            <div class="filter-chip active" onclick="loadMenu('fritos', this)">Fritos (R$ 1,99)</div>
+            <div class="filter-chip" onclick="loadMenu('assados', this)">Assados</div>
+            <div class="filter-chip" onclick="loadMenu('bebidas', this)">Bebidas</div>
+        </div>
+
+        <div id="menu-container">
+            <!-- Gerado via JavaScript -->
+        </div>
+    </section>
+
+    <!-- LOCALIZAÇÃO -->
+    <section id="location" class="screen">
+        <div class="section-label">
+            <h3>Localização</h3>
+        </div>
+
+        <div class="map-box">
+            <iframe width="100%" height="100%" frameborder="0" src="https://maps.google.com/maps?q=Rua%20Nicolau%20Miguel%20Obeidi%209,%20Vista%20Linda,%20Bertioga-SP&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
+        </div>
+
+        <div class="address-card">
+            <p style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px;">Endereço Oficial</p>
+            <p style="font-weight: 600; margin-bottom: 15px;">Rua Nicolau Miguel Obeidi 9, Vista Linda<br>Bertioga - SP</p>
+            
+            <p style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px;">Horário de Funcionamento</p>
+            <p style="font-weight: 600;">Segunda a Domingo: 08:00 às 21:00</p>
+            
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Rua%20Nicolau%20Miguel%20Obeidi%209,%20Vista%20Linda,%20Bertioga-SP" target="_blank" class="btn-ifood-global" style="background: var(--primary-red); margin-top: 25px;">
+                Como Chegar pelo Maps
+            </a>
+        </div>
+    </section>
+
+    <!-- REDIRECIONAMENTO IFOOD -->
+    <section id="order" class="screen">
+        <div style="text-align: center; padding-top: 50px;">
+            <img src="https://i.imgur.com/Pc0HEia.jpeg" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; box-shadow: var(--shadow); margin-bottom: 20px;" alt="Logótipo Sabor do Litoral">
+            <h2 style="color: var(--primary-red); margin-bottom: 10px;">Peça pelo iFood</h2>
+            <p style="color: var(--text-muted); margin-bottom: 30px;">Clique no botão abaixo para abrir nosso cardápio oficial e fazer seu pedido.</p>
+            <a href="https://www.ifood.com.br/delivery/bertioga-sp/lanchonete-sabor-do-litoral-vista-linda/d4a74913-1c50-420f-9934-56732c66c2e2?UTM_Medium=share" target="_blank" class="btn-ifood-global" style="padding: 22px; font-size: 1.1rem;">
+                Ir para o iFood
+            </a>
+        </div>
+    </section>
+
+    <!-- BARRA DE TABS -->
+    <nav class="tab-bar">
+        <a href="#" class="tab-item active" onclick="navigate('home', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Início
+        </a>
+        <a href="#" class="tab-item" id="nav-menu" onclick="navigate('menu', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z"/><path d="M12 11V7a4 4 0 0 1 8 0v4"/><path d="M8 11V5a4 4 0 0 0-8 0v6"/></svg>
+            Cardápio
+        </a>
+        <a href="#" class="tab-item" onclick="navigate('location', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Local
+        </a>
+        <a href="#" class="tab-item" onclick="navigate('order', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            iFood
+        </a>
+    </nav>
+
+    <script>
+        const IFOOD_LINK = "https://www.ifood.com.br/delivery/bertioga-sp/lanchonete-sabor-do-litoral-vista-linda/d4a74913-1c50-420f-9934-56732c66c2e2?UTM_Medium=share";
+
+        const database = {
+            fritos: [
+                { name: "Coxinha de Frango", price: 1.99, img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/be151691-edc6-41a7-8e30-8c059fb3fc6f.png" },
+                { name: "Bolinha de Queijo", price: 1.99, img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/ab2c46d5-736d-447c-a403-b29b696734a9.png" },
+                { name: "Rissoles Presunto/Queijo", price: 1.99, img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/f8c3e911-d414-4fcd-9f72-95adce6ae39c.png" },
+                { name: "Croquete de Carne", price: 1.99, img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/551685d5-b04d-40b9-b2a0-cf93da23e041.png" },
+                { name: "Calabresa", price: 1.99, img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/9ff7f126-21bd-4f26-b4c8-7261bc7871d1.jpg" },
+                { name: "Enroladinho de Salsicha", price: 1.99, img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/99ab088b-681d-4ada-8013-353d60cf0f20.png" },
+                { name: "Coxinha Grande", price: 8.00, img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/63a6267c-bd6e-43a0-94bf-a4a6d7389e3b.png" }
+            ],
+            assados: [
+                { name: "Esfirra de Carne", price: 8.00, img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/ba2b98c6-f404-48b9-9495-17d058cec5c2.webp" },
+                { name: "Esfirra de Calabresa", price: 8.00, img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/a8e1b318-6a7b-4dc2-b83b-f2367399b093.jpg" },
+                { name: "Misto Presunto e Queijo", price: 8.00, img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/73f9d34f-429f-4dde-a297-4ac8498f36aa.jpg" },
+                { name: "Hamburgão", price: 10.00, img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/6859a11b-7186-468c-b32a-70dcef2db517.jpg" }
+            ],
+            bebidas: [
+                { name: "Água 500ml", price: "(A consultar)", img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/9470cf35-ea97-45e2-85e4-600040806fa9.jpg" },
+                { name: "Água 1,5L", price: "(A consultar)", img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/416750b2-8988-4844-9473-364efd5af857.jpg" },
+                { name: "Refrigerantes 350ml", price: "(A consultar)", img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?q=80&w=200" },
+                { name: "Itubaina Garrafa", price: "(A consultar)", img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/57d4f30f-408f-42b6-aaa9-40a4c0808637.jpg" },
+                { name: "Refrigerantes 200ml", price: "(A consultar)", img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/b3c02c45-82ec-42ef-a1c4-942e2c78987a.png" },
+                { name: "Refrigerantes 600ml", price: "(A consultar)", img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/8053fc78-ade1-490e-a5bb-7be069529806.jpg" },
+                { name: "Refrigerantes 2L", price: "(A consultar)", img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/133d167d-364a-4bba-a338-79e2b77a1ae5.jpg" },
+                { name: "H2O", price: "(A consultar)", img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/18325ad7-c6ed-4eb9-9eca-d319b576542d.jpg" },
+                { name: "Energéticos", price: "(A consultar)", img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/bd6b7225-3a6c-43c3-86a7-2d0494c3581f.jpg" },
+                { name: "Cervejas", price: "(A consultar)", img: "https://images.unsplash.com/photo-1535958636474-b021ee887b13?q=80&w=200" }
+            ]
+        };
+
+        function navigate(screenId, el) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+            
+            document.getElementById(screenId).classList.add('active');
+            el.classList.add('active');
+            window.scrollTo(0,0);
+
+            if (screenId === 'menu') loadMenu('fritos', document.querySelector('.filter-chip'));
+        }
+
+        function loadMenu(category, el) {
+            document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+
+            const container = document.getElementById('menu-container');
+            container.innerHTML = '';
+
+            database[category].forEach(item => {
+                const priceDisplay = typeof item.price === 'number' 
+                    ? `R$ ${item.price.toFixed(2).replace('.', ',')}` 
+                    : item.price;
+
+                container.innerHTML += `
+                    <div class="menu-row" onclick="openIfood()">
+                        <img src="${item.img}" alt="[Imagem de ${item.name}]">
+                        <div class="menu-row-info">
+                            <div class="menu-row-name">${item.name}</div>
+                            <div class="menu-row-price">${priceDisplay}</div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function openIfood() {
+            window.open(IFOOD_LINK, '_blank');
+        }
+
+        window.onload = () => {
+            console.log("App Sabor do Litoral atualizado com o link oficial do iFood.");
+        };
+    </script>
+</body>
+</html>
+
+```
