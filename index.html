@@ -1,10 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+
+<!-- Favicon .ico -->
+  <link rel="icon" type="image/x-icon" href="https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/cfc832ab-2e94-40f8-baed-6be79bdf27f5.png">
+  <link rel="shortcut icon" href=https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/cfc832ab-2e94-40f8-baed-6be79bdf27f5.png">
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#C41217">
-    <meta name="description" content="Sabor do Litoral - Salgados a partir de R$ 1,99 em Bertioga.">
+    <meta name="description" content="Sabor do Litoral - Salgados de qualidade em Bertioga.">
     <title>Sabor do Litoral | App Oficial</title>
     
     <!-- Google Fonts -->
@@ -100,7 +105,7 @@
             color: white;
             position: relative;
             overflow: hidden;
-            margin-bottom: 25px;
+            margin-bottom: 30px;
             box-shadow: var(--shadow);
         }
 
@@ -149,17 +154,89 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 15px;
+            margin-top: 20px;
         }
 
         .section-label h3 {
-            font-size: 1.1rem;
-            font-weight: 700;
+            font-size: 1.2rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-red);
         }
 
+        /* --- Combos Grid (Destaque) --- */
+        .combos-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .combo-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .combo-card:active { transform: scale(0.98); }
+        .combo-card:hover { border-color: var(--primary-yellow); }
+
+        .combo-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary-yellow);
+            color: var(--primary-red);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            z-index: 5;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .combo-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #fff;
+        }
+
+        .combo-info {
+            padding: 15px;
+            background: linear-gradient(to top, #fff, #fafafa);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .combo-name {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .combo-action {
+            color: var(--primary-red);
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        /* --- Highlights Grid --- */
         .grid-highlights {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 15px;
+            margin-bottom: 20px;
         }
 
         .card-item {
@@ -192,9 +269,9 @@
         }
 
         .card-price {
-            color: var(--primary-red);
-            font-weight: 700;
-            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.85rem;
         }
 
         /* --- Ecrã de Cardápio --- */
@@ -255,26 +332,9 @@
         .menu-row-name { font-weight: 600; font-size: 0.9rem; }
         
         .menu-row-price { 
-            color: var(--primary-red); 
-            font-weight: 700; 
-            font-size: 0.9rem;
-        }
-
-        /* --- Localização --- */
-        .map-box {
-            width: 100%;
-            height: 220px;
-            border-radius: var(--radius);
-            overflow: hidden;
-            margin-bottom: 20px;
-            box-shadow: var(--shadow);
-        }
-
-        .address-card {
-            background: white;
-            padding: 20px;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
+            color: var(--text-muted); 
+            font-weight: 500; 
+            font-size: 0.85rem;
         }
 
         /* --- Navegação --- */
@@ -344,41 +404,78 @@
     <section id="home" class="screen active">
         <div class="promo-banner">
             <div class="promo-content">
-                <span class="promo-tag">Imperdível</span>
-                <h2 class="promo-title">Fritos na hora por apenas R$ 1,99</h2>
-                <p class="promo-subtitle">O melhor sabor do litoral no conforto da sua casa.</p>
+                <span class="promo-tag">Qualidade Máxima</span>
+                <h2 class="promo-title">Sabor do Litoral</h2>
+                <p class="promo-subtitle">Salgados fritos e assados na hora para você.</p>
                 <a href="https://www.ifood.com.br/delivery/bertioga-sp/lanchonete-sabor-do-litoral-vista-linda/d4a74913-1c50-420f-9934-56732c66c2e2?UTM_Medium=share" target="_blank" style="text-decoration:none;">
                     <div style="background: var(--primary-yellow); color: var(--primary-red); display: inline-block; padding: 10px 20px; border-radius: 12px; font-weight: 700;">Pedir agora</div>
                 </a>
             </div>
-            <img src="https://i.imgur.com/Pc0HEia.jpeg" class="promo-logo-bg" alt="Logótipo de fundo">
+            <img src="https://i.imgur.com/Pc0HEia.jpeg" class="promo-logo-bg" alt="[Imagem de fundo do logótipo]">
         </div>
 
         <div class="section-label">
-            <h3>Destaques de R$ 1,99</h3>
-            <span style="color: var(--primary-red); font-size: 0.8rem; font-weight: 600; cursor: pointer;" onclick="navigate('menu', document.getElementById('nav-menu'))">Ver todos</span>
+            <h3>🔥 Combos Imperdíveis</h3>
+        </div>
+
+        <div class="combos-grid">
+            <div class="combo-card" onclick="openIfood()">
+                <div class="combo-badge">Destaque</div>
+                <img src="https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/86d39358-60a8-4153-be9b-a98d3a529aec.png" class="combo-img" alt="[Imagem do Combo Top]">
+                <div class="combo-info">
+                    <span class="combo-name">Combo Top</span>
+                    <span class="combo-action">Ver no iFood</span>
+                </div>
+            </div>
+            <div class="combo-card" onclick="openIfood()">
+                <div class="combo-badge">O Queridinho</div>
+                <img src="https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/5f7e529d-e495-490b-b7ca-ac9abff44c18.png" class="combo-img" alt="[Imagem do Combo Brabo]">
+                <div class="combo-info">
+                    <span class="combo-name">Combo Brabo</span>
+                    <span class="combo-action">Ver no iFood</span>
+                </div>
+            </div>
+            <div class="combo-card" onclick="openIfood()">
+                <img src="https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/bcbe344d-f076-408f-9266-84daafb4178b.png" class="combo-img" alt="[Imagem do Combo Família]">
+                <div class="combo-info">
+                    <span class="combo-name">Combo Família</span>
+                    <span class="combo-action">Ver no iFood</span>
+                </div>
+            </div>
+            <div class="combo-card" onclick="openIfood()">
+                <img src="https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/72c901c4-316e-45fd-9cca-c071868d847e.png" class="combo-img" alt="[Imagem do Combo Galera]">
+                <div class="combo-info">
+                    <span class="combo-name">Combo Galera</span>
+                    <span class="combo-action">Ver no iFood</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-label">
+            <h3>⭐ Nossos Salgados</h3>
+            <span style="color: var(--primary-red); font-size: 0.8rem; font-weight: 600; cursor: pointer;" onclick="navigate('menu', document.getElementById('nav-menu'))">Ver cardápio</span>
         </div>
 
         <div class="grid-highlights">
             <div class="card-item" onclick="openIfood()">
-                <img src="https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/be151691-edc6-41a7-8e30-8c059fb3fc6f.png" class="card-img" alt="[Imagem de Coxinha de Frango]">
+                <img src="https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/be151691-edc6-41a7-8e30-8c059fb3fc6f.png" class="card-img" alt="[Imagem de Coxinha]">
                 <div class="card-body">
                     <span class="card-name">Coxinha</span>
-                    <span class="card-price">R$ 1,99</span>
+                    <span class="card-price">(A consultar)</span>
                 </div>
             </div>
             <div class="card-item" onclick="openIfood()">
-                <img src="https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/ab2c46d5-736d-447c-a403-b29b696734a9.png" class="card-img" alt="[Imagem de Bolinha de Queijo]">
+                <img src="https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/ba2b98c6-f404-48b9-9495-17d058cec5c2.webp" class="card-img" alt="[Imagem de Esfirra]">
                 <div class="card-body">
-                    <span class="card-name">Bolinha de Queijo</span>
-                    <span class="card-price">R$ 1,99</span>
+                    <span class="card-name">Esfirra de Carne</span>
+                    <span class="card-price">(A consultar)</span>
                 </div>
             </div>
         </div>
 
         <a href="https://www.ifood.com.br/delivery/bertioga-sp/lanchonete-sabor-do-litoral-vista-linda/d4a74913-1c50-420f-9934-56732c66c2e2?UTM_Medium=share" target="_blank" class="btn-ifood-global">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg>
-            Ver Cardápio no iFood
+            Abrir Cardápio no iFood
         </a>
     </section>
 
@@ -389,7 +486,7 @@
         </div>
 
         <div class="filter-bar">
-            <div class="filter-chip active" onclick="loadMenu('fritos', this)">Fritos (R$ 1,99)</div>
+            <div class="filter-chip active" onclick="loadMenu('fritos', this)">Fritos</div>
             <div class="filter-chip" onclick="loadMenu('assados', this)">Assados</div>
             <div class="filter-chip" onclick="loadMenu('bebidas', this)">Bebidas</div>
         </div>
@@ -425,7 +522,7 @@
     <!-- REDIRECIONAMENTO IFOOD -->
     <section id="order" class="screen">
         <div style="text-align: center; padding-top: 50px;">
-            <img src="https://i.imgur.com/Pc0HEia.jpeg" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; box-shadow: var(--shadow); margin-bottom: 20px;" alt="Logótipo Sabor do Litoral">
+            <img src="https://i.imgur.com/Pc0HEia.jpeg" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; box-shadow: var(--shadow); margin-bottom: 20px;" alt="[Logótipo Sabor do Litoral]">
             <h2 style="color: var(--primary-red); margin-bottom: 10px;">Peça pelo iFood</h2>
             <p style="color: var(--text-muted); margin-bottom: 30px;">Clique no botão abaixo para abrir nosso cardápio oficial e fazer seu pedido.</p>
             <a href="https://www.ifood.com.br/delivery/bertioga-sp/lanchonete-sabor-do-litoral-vista-linda/d4a74913-1c50-420f-9934-56732c66c2e2?UTM_Medium=share" target="_blank" class="btn-ifood-global" style="padding: 22px; font-size: 1.1rem;">
@@ -459,19 +556,19 @@
 
         const database = {
             fritos: [
-                { name: "Coxinha de Frango", price: 1.99, img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/be151691-edc6-41a7-8e30-8c059fb3fc6f.png" },
-                { name: "Bolinha de Queijo", price: 1.99, img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/ab2c46d5-736d-447c-a403-b29b696734a9.png" },
-                { name: "Rissoles Presunto/Queijo", price: 1.99, img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/f8c3e911-d414-4fcd-9f72-95adce6ae39c.png" },
-                { name: "Croquete de Carne", price: 1.99, img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/551685d5-b04d-40b9-b2a0-cf93da23e041.png" },
-                { name: "Calabresa", price: 1.99, img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/9ff7f126-21bd-4f26-b4c8-7261bc7871d1.jpg" },
-                { name: "Enroladinho de Salsicha", price: 1.99, img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/99ab088b-681d-4ada-8013-353d60cf0f20.png" },
-                { name: "Coxinha Grande", price: 8.00, img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/63a6267c-bd6e-43a0-94bf-a4a6d7389e3b.png" }
+                { name: "Coxinha de Frango", price: "(A consultar)", img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/be151691-edc6-41a7-8e30-8c059fb3fc6f.png" },
+                { name: "Bolinha de Queijo", price: "(A consultar)", img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/ab2c46d5-736d-447c-a403-b29b696734a9.png" },
+                { name: "Rissoles Presunto/Queijo", price: "(A consultar)", img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/f8c3e911-d414-4fcd-9f72-95adce6ae39c.png" },
+                { name: "Croquete de Carne", price: "(A consultar)", img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/551685d5-b04d-40b9-b2a0-cf93da23e041.png" },
+                { name: "Calabresa", price: "(A consultar)", img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/9ff7f126-21bd-4f26-b4c8-7261bc7871d1.jpg" },
+                { name: "Enroladinho de Salsicha", price: "(A consultar)", img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/99ab088b-681d-4ada-8013-353d60cf0f20.png" },
+                { name: "Coxinha Grande", price: "(A consultar)", img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/63a6267c-bd6e-43a0-94bf-a4a6d7389e3b.png" }
             ],
             assados: [
-                { name: "Esfirra de Carne", price: 8.00, img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/ba2b98c6-f404-48b9-9495-17d058cec5c2.webp" },
-                { name: "Esfirra de Calabresa", price: 8.00, img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/a8e1b318-6a7b-4dc2-b83b-f2367399b093.jpg" },
-                { name: "Misto Presunto e Queijo", price: 8.00, img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/73f9d34f-429f-4dde-a297-4ac8498f36aa.jpg" },
-                { name: "Hamburgão", price: 10.00, img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/6859a11b-7186-468c-b32a-70dcef2db517.jpg" }
+                { name: "Esfirra de Carne", price: "(A consultar)", img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/ba2b98c6-f404-48b9-9495-17d058cec5c2.webp" },
+                { name: "Esfirra de Calabresa", price: "(A consultar)", img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/a8e1b318-6a7b-4dc2-b83b-f2367399b093.jpg" },
+                { name: "Misto Presunto e Queijo", price: "(A consultar)", img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/73f9d34f-429f-4dde-a297-4ac8498f36aa.jpg" },
+                { name: "Hamburgão", price: "(A consultar)", img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/6859a11b-7186-468c-b32a-70dcef2db517.jpg" }
             ],
             bebidas: [
                 { name: "Água 500ml", price: "(A consultar)", img: "https://i.supaimg.com/5c6a1363-0b6c-4eab-9385-7580a4417654/9470cf35-ea97-45e2-85e4-600040806fa9.jpg" },
@@ -506,16 +603,12 @@
             container.innerHTML = '';
 
             database[category].forEach(item => {
-                const priceDisplay = typeof item.price === 'number' 
-                    ? `R$ ${item.price.toFixed(2).replace('.', ',')}` 
-                    : item.price;
-
                 container.innerHTML += `
                     <div class="menu-row" onclick="openIfood()">
                         <img src="${item.img}" alt="[Imagem de ${item.name}]">
                         <div class="menu-row-info">
                             <div class="menu-row-name">${item.name}</div>
-                            <div class="menu-row-price">${priceDisplay}</div>
+                            <div class="menu-row-price">${item.price}</div>
                         </div>
                     </div>
                 `;
@@ -527,7 +620,7 @@
         }
 
         window.onload = () => {
-            console.log("App Sabor do Litoral atualizado com o link oficial do iFood.");
+            console.log("App Sabor do Litoral - Versão com combos em destaque e preços removidos.");
         };
     </script>
 </body>
